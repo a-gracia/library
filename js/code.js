@@ -22,9 +22,6 @@ function addBookToLibrary(library, book) {
 }
 
 function displayLibrary(library) {
-  const tbody = document.querySelector("tbody");
-  const template = document.querySelector("#bookrow");
-
   library.forEach((element) => {
     const clone = document.importNode(template.content, true);
     let td = clone.querySelectorAll("td");
@@ -36,3 +33,59 @@ function displayLibrary(library) {
     tbody.appendChild(clone);
   });
 }
+
+function clearLibrary() {
+  const rowCount = tbody.rows.length;
+
+  // Loop in reverse to avoid index issues
+  for (let i = rowCount - 1; i >= 0; i--) {
+    tbody.deleteRow(i);
+  }
+}
+
+function clearForm() {
+  document.getElementById("new-book-form").reset();
+}
+
+const tbody = document.querySelector("tbody");
+const template = document.querySelector("#bookrow");
+const dialog = document.querySelector("dialog");
+const addBookButton = document.querySelector("#add-book-button");
+const closeButton = document.querySelector("dialog button");
+
+const titleInput = document.querySelector('input[name="title"]');
+const authorInput = document.querySelector('input[name="author"]');
+const pagesInput = document.querySelector('input[name="pages"]');
+const readInput = document.querySelector('input[name="read"]');
+const submitButton = document.querySelector('input[type="submit"]');
+
+addBookButton.addEventListener("click", () => {
+  dialog.showModal();
+});
+
+closeButton.addEventListener("click", () => {
+  dialog.close();
+});
+
+submitButton.addEventListener("click", (e) => {
+  e.preventDefault();
+  let title = titleInput.value;
+  let author = authorInput.value;
+  let pages = pagesInput.value;
+  let read = readInput.checked;
+
+  let newBook = new Book(title, author, pages, read);
+  addBookToLibrary(myLibrary, newBook);
+  clearLibrary();
+  displayLibrary(myLibrary);
+  clearForm();
+  dialog.close();
+});
+
+theHobbit = new Book("The Hobbit", "J.R.R. Tolkien", 295, false);
+notNice = new Book("Not Nice", "Aziz Gazipura", 500, true);
+
+addBookToLibrary(myLibrary, theHobbit);
+addBookToLibrary(myLibrary, notNice);
+
+displayLibrary(myLibrary);
