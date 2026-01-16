@@ -30,7 +30,16 @@ function displayLibrary(library) {
     td[2].textContent = book.pages;
     td[3].textContent = book.read;
 
-    let deleteButton = td[4].children[0];
+    let toggleReadButton = td[4].children[0];
+    toggleReadButton.setAttribute("data-id", book.id);
+
+    toggleReadButton.addEventListener("click", (e) => {
+      let button = e.target;
+      let bookId = button.getAttribute("data-id");
+      toggleReadBook(myLibrary, bookId);
+    });
+
+    let deleteButton = td[5].children[0];
     deleteButton.setAttribute("data-id", book.id);
 
     deleteButton.addEventListener("click", (e) => {
@@ -38,6 +47,7 @@ function displayLibrary(library) {
       let bookId = button.getAttribute("data-id");
       deleteBook(myLibrary, bookId);
     });
+
     tbody.appendChild(clone);
   });
 }
@@ -60,6 +70,22 @@ function deleteBook(library, bookId) {
 
   if (bookIndex > -1) {
     library.splice(bookIndex, 1);
+  }
+
+  clearLibrary();
+  displayLibrary(myLibrary);
+}
+
+function toggleReadBook(library, bookId) {
+  let bookIndex = library.findIndex((item) => item.id == bookId);
+
+  if (bookIndex > -1) {
+    let book = library[bookIndex];
+    if (book.read) {
+      library[bookIndex].read = false;
+    } else {
+      library[bookIndex].read = true;
+    }
   }
 
   clearLibrary();
