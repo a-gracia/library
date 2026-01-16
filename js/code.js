@@ -20,3 +20,19 @@ function Book(title, author, pages, read) {
 function addBookToLibrary(library, book) {
   library.push(book);
 }
+
+function displayLibrary(library) {
+  const tbody = document.querySelector("tbody");
+  const template = document.querySelector("#bookrow");
+
+  library.forEach((element) => {
+    const clone = document.importNode(template.content, true);
+    let td = clone.querySelectorAll("td");
+    td[0].textContent = element.title;
+    td[1].textContent = element.author;
+    td[2].textContent = element.pages;
+    td[3].textContent = element.read;
+
+    tbody.appendChild(clone);
+  });
+}
