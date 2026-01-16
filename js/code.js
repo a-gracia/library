@@ -22,14 +22,22 @@ function addBookToLibrary(library, book) {
 }
 
 function displayLibrary(library) {
-  library.forEach((element) => {
+  library.forEach((book) => {
     const clone = document.importNode(template.content, true);
     let td = clone.querySelectorAll("td");
-    td[0].textContent = element.title;
-    td[1].textContent = element.author;
-    td[2].textContent = element.pages;
-    td[3].textContent = element.read;
+    td[0].textContent = book.title;
+    td[1].textContent = book.author;
+    td[2].textContent = book.pages;
+    td[3].textContent = book.read;
 
+    let deleteButton = td[4].children[0];
+    deleteButton.setAttribute("data-id", book.id);
+
+    deleteButton.addEventListener("click", (e) => {
+      let button = e.target;
+      let bookId = button.getAttribute("data-id");
+      deleteBook(myLibrary, bookId);
+    });
     tbody.appendChild(clone);
   });
 }
@@ -45,6 +53,17 @@ function clearLibrary() {
 
 function clearForm() {
   document.getElementById("new-book-form").reset();
+}
+
+function deleteBook(library, bookId) {
+  let bookIndex = library.findIndex((item) => item.id == bookId);
+
+  if (bookIndex > -1) {
+    library.splice(bookIndex, 1);
+  }
+
+  clearLibrary();
+  displayLibrary(myLibrary);
 }
 
 const tbody = document.querySelector("tbody");
@@ -84,8 +103,10 @@ submitButton.addEventListener("click", (e) => {
 
 theHobbit = new Book("The Hobbit", "J.R.R. Tolkien", 295, false);
 notNice = new Book("Not Nice", "Aziz Gazipura", 500, true);
+genericBook = new Book("Generic title", "Generic author", 400, true);
 
 addBookToLibrary(myLibrary, theHobbit);
 addBookToLibrary(myLibrary, notNice);
+addBookToLibrary(myLibrary, genericBook);
 
 displayLibrary(myLibrary);
