@@ -102,7 +102,34 @@ const titleInput = document.querySelector('input[name="title"]');
 const authorInput = document.querySelector('input[name="author"]');
 const pagesInput = document.querySelector('input[name="pages"]');
 const readInput = document.querySelector('input[name="read"]');
-const submitButton = document.querySelector('input[type="submit"]');
+const newForm = document.querySelector("form");
+
+titleInput.setCustomValidity("Title can't be empty");
+authorInput.setCustomValidity("Author can't be empty");
+
+titleInput.addEventListener("input", (e) => {
+  if (titleInput.validity.valueMissing) {
+    titleInput.setCustomValidity("Title can't be empty");
+  } else {
+    titleInput.setCustomValidity("");
+  }
+});
+
+authorInput.addEventListener("input", (e) => {
+  if (authorInput.validity.valueMissing) {
+    authorInput.setCustomValidity("Author can't be empty");
+  } else {
+    authorInput.setCustomValidity("");
+  }
+});
+
+pagesInput.addEventListener("input", (e) => {
+  if (pagesInput.validity.valueMissing) {
+    pagesInput.setCustomValidity("Pages can't be empty");
+  } else {
+    pagesInput.setCustomValidity("");
+  }
+});
 
 addBookButton.addEventListener("click", () => {
   dialog.showModal();
@@ -112,8 +139,9 @@ closeButton.addEventListener("click", () => {
   dialog.close();
 });
 
-submitButton.addEventListener("click", (e) => {
+newForm.addEventListener("submit", (e) => {
   e.preventDefault();
+
   let title = titleInput.value;
   let author = authorInput.value;
   let pages = pagesInput.value;
